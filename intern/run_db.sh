@@ -11,6 +11,6 @@ docker run -d \
   -e POSTGRES_PASSWORD=tk2026 \
   -p 5436:5432 \
   -v pgdata-tk:/var/lib/postgresql/data \
-  -- memory 256m \
+  --memory 256m \
   --restart unless-stopped \
   postgres:16-alpine

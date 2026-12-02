@@ -13,4 +13,6 @@ USER shop
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=3s --start-period=40s --retries=5 \
   CMD wget -qO- http://127.0.0.1:8080/actuator/health | grep -q UP || exit 1
+  ARG APP_VERSION=dev
+  ENV APP_VERSION=${APP_VERSION}
 ENTRYPOINT ["java", "-jar", "/app/shoplite.jar"]
